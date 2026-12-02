@@ -636,7 +636,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = {}; }
   componentDidMount() {
     // class page: a student at home goes back to the menu
-    try { const C = window.ClassPlay; if (C && C.studentMode && C.studentMode() && !(C.isSuhbo && C.isSuhbo())) { window.location.href = 'index.html'; } } catch (e) {}
+    try { const C = window.ClassPlay; if (C && C.studentMode && C.studentMode() && !(C.isSuhbo && C.isSuhbo()) && !(() => { try { return sessionStorage.getItem('hangul_archive') === '1'; } catch (e) { return false; } })()) { window.location.href = 'index.html'; } } catch (e) {}
   }
   renderVals() { return {}; }
 }

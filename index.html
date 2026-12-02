@@ -551,8 +551,8 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
 .dc-portrait .sa-games .sa-art-in{transform:scale(.82) !important}
 .dc-portrait .sa-games:not(.one) .sa-art-in{transform:scale(.6) !important}
 /* welcome screen: the two big buttons stack */
-.dc-portrait .sa-welcome div[style*="display: flex; gap: 76px"]{flex-direction:column;gap:24px !important}
-.dc-portrait .sa-welcome div[style*="display: flex; gap: 76px"] > .tile{width:560px !important;height:230px !important}
+.dc-portrait .sa-welcome div[style*="display: flex; gap: 36px"]{flex-direction:column;gap:22px !important}
+.dc-portrait .sa-welcome div[style*="display: flex; gap: 36px"] > .tile{width:560px !important;height:210px !important}
 
 /* ---- 단어 퀴즈: answers one per row ---- */
 .dc-portrait .sa-root:has(.sa-prompt) section{flex:0 0 auto !important}
@@ -612,6 +612,7 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
         </span>
         <span style="font-family: 'Jua', sans-serif; font-size: 19px; white-space: nowrap">단어장 <span style="font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; color: #4A4C80">Wörter</span></span>
       </a>
+      <a href="archive.html" onClick="{{tapSound}}" class="frost press" aria-label="주간 수업 활동 · Wochenaktivitäten" style="height: 56px; box-sizing: border-box; border-radius: 999px; padding: 0 18px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #2B2C6B"><span aria-hidden="true" style="font-size: 22px">📚</span><span style="font-family: 'Jua', sans-serif; font-size: 19px; white-space: nowrap">지난 수업</span></a>
       <button type="button" class="frost press" onClick="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="height: 56px; border: none; border-radius: 999px; padding: 0 10px 0 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: inherit; color: #2B2C6B" aria-label="효과음 · Ton">
         <span aria-hidden="true" style="font-size: 22px">{{soundIcon}}</span>
         <span class="puff flat {{soundTrack}}" aria-hidden="true" style="position: relative; width: 70px; height: 38px; border-radius: 999px; display: block">
@@ -847,16 +848,21 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
           <h1 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 52px; line-height: 1.1">안녕! 누구예요?</h1>
           <p style="margin: 6px 0 0; font-size: 19px; font-weight: 800; color: #4A4C80">Hallo! Wer bist du?</p>
         </div>
-        <div style="display: flex; gap: 76px">
-          <button type="button" onClick="{{goStudent}}" class="tile puff p-mint" style="border: none; border-radius: 44px; width: 390px; height: 270px; box-sizing: border-box; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; text-decoration: none; color: #2B2C6B; font-family: inherit">
+        <div style="display: flex; gap: 36px">
+          <button type="button" onClick="{{goStudent}}" class="tile puff p-mint" style="border: none; border-radius: 44px; width: 336px; height: 270px; box-sizing: border-box; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; text-decoration: none; color: #2B2C6B; font-family: inherit">
             <span aria-hidden="true" class="float" style="position: relative; z-index: 1; font-size: 92px; line-height: 1">🎒</span>
-            <span style="position: relative; z-index: 1; font-family: 'Jua', sans-serif; font-size: 40px; line-height: 1.1">나는 학생이에요</span>
+            <span style="position: relative; z-index: 1; font-family: 'Jua', sans-serif; font-size: 36px; line-height: 1.1">나는 학생이에요</span>
             <span style="position: relative; z-index: 1; font-size: 17px; font-weight: 800; color: #1F4A3A">Ich bin Schüler·in</span>
           </button>
-          <a href="teacher.html" onClick="{{tapSound}}" class="tile puff p-butter" style="border: none; border-radius: 44px; width: 390px; height: 270px; box-sizing: border-box; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; text-decoration: none; color: #2B2C6B; font-family: inherit">
+          <a href="teacher.html" onClick="{{tapSound}}" class="tile puff p-butter" style="border: none; border-radius: 44px; width: 336px; height: 270px; box-sizing: border-box; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; text-decoration: none; color: #2B2C6B; font-family: inherit">
             <span aria-hidden="true" class="float" style="position: relative; z-index: 1; font-size: 92px; line-height: 1; animation-delay: -1.5s">🎓</span>
-            <span style="position: relative; z-index: 1; font-family: 'Jua', sans-serif; font-size: 40px; line-height: 1.1">나는 선생님이에요</span>
+            <span style="position: relative; z-index: 1; font-family: 'Jua', sans-serif; font-size: 36px; line-height: 1.1">나는 선생님이에요</span>
             <span style="position: relative; z-index: 1; font-size: 17px; font-weight: 800; color: #5A4A12">Ich bin Lehrer·in</span>
+          </a>
+          <a href="archive.html" onClick="{{tapSound}}" class="tile puff p-pink" style="border: none; border-radius: 44px; width: 336px; height: 270px; box-sizing: border-box; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; text-decoration: none; color: #2B2C6B; font-family: inherit">
+            <span aria-hidden="true" class="float" style="position: relative; z-index: 1; font-size: 92px; line-height: 1; animation-delay: -3s">📚</span>
+            <span style="position: relative; z-index: 1; font-family: 'Jua', sans-serif; font-size: 36px; line-height: 1.1">주간 수업 활동</span>
+            <span style="position: relative; z-index: 1; font-size: 17px; font-weight: 800; color: #6A1D4A">Wochenaktivitäten · Archiv</span>
           </a>
         </div>
       </div>
@@ -1213,6 +1219,7 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   componentDidMount() {
+    try { sessionStorage.removeItem('hangul_archive'); } catch (e) {}
     if (this.C) { this.C.onChange(() => this.syncClass()); this.syncClass(); }
   }
   syncClass() {

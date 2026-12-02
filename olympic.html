@@ -849,6 +849,7 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
 <script src="shared/dc-runtime.js?v=4baf4e1f"></script>
 <script src="shared/class-config.js"></script>
 <script src="shared/class.js?v=e85f47d7"></script>
+<script>/*ARCHIVE*/try { if (sessionStorage.getItem('hangul_archive') === '1' && window.ClassPlay) { const A = window.ClassPlay; A.start = function () {}; A.finish = function () { return { stars: 0, counted: false, starStr: '☆', line: '지난 수업 · 연습 판 · Übung (keine Sterne)' }; }; } } catch (e) {}</script>
 <script src="content/textbook-4-1-vocab.js?v=ffccf5c7"></script>
 <script>
 class Component extends DCLogic {
@@ -900,7 +901,7 @@ class Component extends DCLogic {
     });
   }
   componentDidMount() {
-    try { const C = window.ClassPlay; if (C && C.studentMode && C.studentMode() && !(C.isSuhbo && C.isSuhbo())) { window.location.href = 'index.html'; } } catch (e) {}
+    try { const C = window.ClassPlay; if (C && C.studentMode && C.studentMode() && !(C.isSuhbo && C.isSuhbo()) && !(() => { try { return sessionStorage.getItem('hangul_archive') === '1'; } catch (e) { return false; } })()) { window.location.href = 'index.html'; } } catch (e) {}
     this.loadPool().then(all => this.setState({ all })).catch(() => this.setState({ all: { 7: [], 8: [], pool: [], chips: [] } }));
     this._tick = setInterval(() => { if (this.state.started && !this.state.finished && !this.state.setup) this.setState({ now: Date.now() }); }, 100);
     this._key = (e) => { const n = '1234'.indexOf(e.key); if (n >= 0) this.choose(n); };
