@@ -631,20 +631,54 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
 .so-pitch::before{top:262px;height:14px;background:#7A4A2A;box-shadow:0 4px 0 rgba(22,19,31,.25)}
 .so-goal{border:12px solid #7A4A2A;border-bottom:0;background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.06) 0 3px,transparent 4px) 0 0/26px 26px,#E9C99A}
 .so-keeper{display:none}
-.so-opt{top:14px;height:172px;border-radius:50% 50% 50% 50% / 56% 56% 44% 44%;padding:0 14px;justify-content:center;text-align:center;box-shadow:inset -10px -12px 0 rgba(0,0,0,.08),0 6px 0 rgba(22,19,31,.22)}
-.so-opt .sa-key{position:absolute;left:50%;top:-12px;translate:-50% 0;z-index:2}
-.so-opt .so-otxt{text-align:center}
-.so-opt::after{content:'';position:absolute;left:50%;bottom:-12px;translate:-50% 0;border:9px solid transparent;border-top-color:rgba(22,19,31,.35);z-index:0}
-.so-opt.bl-pop{animation:blpop .5s ease-out forwards}
-@keyframes blpop{0%{scale:1}35%{scale:1.18}100%{scale:1.3;opacity:0}}
-.bl-boom{position:absolute;top:40px;width:206px;z-index:5;text-align:center;font-size:84px;line-height:1;pointer-events:none;animation:blboom .6s ease-out both}
-@keyframes blboom{0%{scale:.2;opacity:0}40%{scale:1.2;opacity:1}100%{scale:1;opacity:1}}
+/* balloon = transparent button; body, knot, string, pieces are spans */
+.so-opt.bl{top:6px;height:262px;padding:0;background:none;box-shadow:none;display:block;overflow:visible;transform-origin:50% 100%;animation:blsway 3.2s ease-in-out infinite}
+.so-opt.bl:nth-child(2){animation-delay:-1.1s}.so-opt.bl:nth-child(3){animation-delay:-2.2s}
+@keyframes blsway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+.bl-c0{--b:#FF4F8B;--bh:#FFB3CD;--bd:#B8124F;color:#FFFFFF}
+.bl-c1{--b:#3FA2FF;--bh:#B5DCFF;--bd:#0F5AB0;color:#FFFFFF}
+.bl-c2{--b:#FFC928;--bh:#FFF0B0;--bd:#C08600;color:#4A3500}
+.bl-body{position:absolute;left:18px;top:0;width:170px;height:192px;box-sizing:border-box;border-radius:50% 50% 50% 50% / 44% 44% 56% 56%;padding:0 16px;display:flex;align-items:center;justify-content:center;z-index:2;
+  background:radial-gradient(ellipse 30% 22% at 32% 24%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),radial-gradient(circle at 38% 34%,var(--bh) 0,var(--b) 42%,var(--bd) 100%);
+  box-shadow:inset -10px -14px 22px rgba(0,0,0,.18),0 10px 14px -6px rgba(22,19,31,.35)}
+.bl-body::before{content:'';position:absolute;left:30px;top:118px;width:14px;height:30px;border-radius:50%;background:rgba(255,255,255,.35);rotate:20deg}
+.bl-body::after{content:'';position:absolute;left:50%;bottom:-11px;translate:-50% 0;width:20px;height:14px;background:var(--bd);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:3px}
+.bl-str{position:absolute;left:83px;top:200px;width:40px;height:62px;z-index:1;overflow:visible}
+.so-opt.bl .sa-key{position:absolute;left:50%;top:-8px;translate:-50% 0;z-index:3}
+.so-opt.bl .so-otxt{flex:none;max-width:138px;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.bl-c2 .so-otxt{text-shadow:none}
+.so-opt.bl.bl-dim{opacity:.38;filter:saturate(.4)}
+.so-opt.bl.bl-ans .bl-body{box-shadow:inset -10px -14px 22px rgba(0,0,0,.18),0 0 0 6px #4CC46A,0 0 26px 8px rgba(76,196,106,.7)}
+.so-opt.bl.bl-miss .bl-body{animation:blbonk .5s ease}
+@keyframes blbonk{0%,100%{scale:1}30%{scale:.92 1.06}60%{scale:1.04 .96}}
+/* pop */
+.bl-bits{position:absolute;left:103px;top:96px;width:0;height:0;z-index:4;display:none;pointer-events:none}
+.so-opt.bl.bl-pop{animation:none}
+.so-opt.bl.bl-pop .bl-body{animation:blstretch .4s ease-in both}
+.so-opt.bl.bl-pop .bl-str{animation:blfall .9s .4s cubic-bezier(.5,0,.8,.4) both}
+.so-opt.bl.bl-pop .sa-key{animation:blgone .01s .4s both}
+.so-opt.bl.bl-pop .bl-bits{display:block}
+@keyframes blstretch{0%{scale:1}85%{scale:1.1 1.06;filter:brightness(1.1)}99%{scale:1.13;opacity:1}100%{scale:1.2;opacity:0}}
+@keyframes blgone{to{opacity:0}}
+@keyframes blfall{0%{translate:0 0;rotate:0deg;opacity:1}100%{translate:-10px 120px;rotate:-30deg;opacity:0}}
+.bl-bits i{position:absolute;left:0;top:0;width:var(--w,18px);height:var(--h,12px);border-radius:40% 60% 30% 70%;background:var(--b);opacity:0;animation:blshard .7s .4s cubic-bezier(.15,.7,.4,1) both}
+.bl-bits i.cf{border-radius:2px;background:var(--cc)}
+@keyframes blshard{0%{translate:-50% -50%;rotate:0deg;opacity:1;scale:.6}70%{opacity:1}100%{translate:calc(-50% + var(--dx)) calc(-50% + var(--dy));rotate:var(--r);opacity:0;scale:1}}
+.bl-bits b{position:absolute;left:-90px;top:-60px;width:180px;height:120px;display:flex;align-items:center;justify-content:center;font-family:'Jua',sans-serif;font-weight:400;font-size:54px;color:#16131F;
+  background:#FFDD3C;clip-path:polygon(50% 0,61% 22%,85% 6%,78% 34%,100% 40%,80% 56%,96% 80%,68% 72%,60% 100%,48% 76%,26% 96%,28% 68%,0 72%,18% 50%,2% 26%,30% 30%,30% 6%);
+  animation:blbang .7s .38s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes blbang{0%{scale:0;opacity:0}20%{opacity:1}60%{scale:1.1;opacity:1}100%{scale:1;opacity:0}}
+.bl-ring{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:6px solid #FFFFFF;opacity:0;animation:blring .5s .4s ease-out both}
+@keyframes blring{0%{scale:.2;opacity:.9}100%{scale:1.9;opacity:0}}
+.so-pitch.shake{animation:blshake .3s .4s ease}
+@keyframes blshake{0%,100%{translate:0 0}25%{translate:-5px 2px}50%{translate:4px -3px}75%{translate:-3px 1px}}
 .so-ball{width:72px;height:72px;background:none;box-shadow:none;font-size:62px;line-height:72px;text-align:center}
 .so-ball::after{content:'🎯'}
+.so-ball.hit{opacity:0;transition:transform .42s cubic-bezier(.25,.8,.35,1),opacity .15s .42s}
 .so-dot.g::after{content:'🎈'}
-.so-banner{top:232px}
+.so-banner{top:318px;scale:.82}
 .so-banner.goal{background:#FFDD3C}.so-banner.save{background:#FFFFFF}
-@media (prefers-reduced-motion: reduce){.so-opt.bl-pop,.bl-boom{animation:none}}
+@media (prefers-reduced-motion: reduce){.so-opt.bl,.so-opt.bl *{animation-duration:.01s !important}}
 </style>
 </head>
 <body>
@@ -684,16 +718,18 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
         <div class="so-num" aria-live="polite">{{scoreA}} : {{scoreB}}</div>
         <div class="so-team blue {{blueOn}}"><span class="so-tname">{{blueName}}</span><span class="so-dots"><sc-for list="{{blueDots}}" as="d" hint-placeholder-count="5"><i class="so-dot {{d.cls}}"></i></sc-for></span></div>
       </div>
-      <div class="so-pitch">
+      <div class="so-pitch {{pitchCls}}">
         <div class="so-goal"></div>
         <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
-          <button type="button" onClick="{{o.pick}}" aria-label="{{o.mark}} {{o.main}}" class="so-opt puff press {{o.cls}}" style="left: {{o.x}}px">
-            <span class="sa-key">{{o.mark}}</span><span class="so-otxt" lang="{{o.lang}}" style="font-size: {{o.fs}}px">{{o.main}}</span>
+          <button type="button" onClick="{{o.pick}}" aria-label="{{o.mark}} {{o.main}}" class="so-opt bl {{o.cls}}" style="left: {{o.x}}px">
+            <span class="bl-body"><span class="so-otxt" lang="{{o.lang}}" style="font-size: {{o.fs}}px">{{o.main}}</span></span>
+            <svg class="bl-str" viewBox="0 0 40 62" aria-hidden="true"><path d="M20 0 C 8 14, 32 26, 18 40 S 22 56, 20 62" fill="none" stroke="#6B5A4A" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="sa-key">{{o.mark}}</span>
+            <span class="bl-bits" aria-hidden="true"><span class="bl-ring"></span><i style="--dx: -120px; --dy: -70px; --r: -200deg; --w: 22px; --h: 14px"></i><i style="--dx: 110px; --dy: -90px; --r: 240deg; --w: 18px; --h: 12px"></i><i style="--dx: -90px; --dy: 80px; --r: 160deg; --w: 16px; --h: 20px"></i><i style="--dx: 130px; --dy: 60px; --r: -180deg; --w: 24px; --h: 12px"></i><i style="--dx: 0px; --dy: -130px; --r: 300deg; --w: 14px; --h: 18px"></i><i style="--dx: -150px; --dy: 10px; --r: 120deg; --w: 20px; --h: 10px"></i><i style="--dx: 150px; --dy: -10px; --r: -260deg; --w: 16px; --h: 14px"></i><i style="--dx: 40px; --dy: 120px; --r: 200deg; --w: 18px; --h: 12px"></i><i style="--dx: -40px; --dy: -115px; --r: -150deg; --w: 12px; --h: 16px"></i><i class="cf" style="--dx: -70px; --dy: -120px; --r: 400deg; --w: 9px; --h: 14px; --cc: #FFDD3C"></i><i class="cf" style="--dx: 80px; --dy: -130px; --r: -380deg; --w: 9px; --h: 14px; --cc: #4CC46A"></i><i class="cf" style="--dx: -140px; --dy: -40px; --r: 300deg; --w: 9px; --h: 14px; --cc: #4FB8FF"></i><i class="cf" style="--dx: 150px; --dy: -60px; --r: -320deg; --w: 9px; --h: 14px; --cc: #9C84FF"></i><i class="cf" style="--dx: -110px; --dy: 60px; --r: 260deg; --w: 9px; --h: 14px; --cc: #FFFFFF"></i><i class="cf" style="--dx: 120px; --dy: 90px; --r: -280deg; --w: 9px; --h: 14px; --cc: #FFDD3C"></i><i class="cf" style="--dx: 10px; --dy: -150px; --r: 360deg; --w: 9px; --h: 14px; --cc: #FF4F8B"></i><i class="cf" style="--dx: -30px; --dy: 110px; --r: -300deg; --w: 9px; --h: 14px; --cc: #4FB8FF"></i><b>펑!</b></span>
           </button>
         </sc-for>
-        <sc-if value="{{boomOn}}" hint-placeholder-val="{{ false }}"><div class="bl-boom" aria-hidden="true" style="left: {{boomX}}px">💥</div></sc-if>
         <div id="so-keeper" class="so-keeper" style="transform: {{keeperT}}" aria-hidden="true"><i class="kg l"></i><i class="kg r"></i><i class="kh"></i><i class="kb"></i><i class="kl l"></i><i class="kl r"></i></div>
-        <div id="so-ball" class="so-ball" style="transform: {{ballT}}" aria-hidden="true"></div>
+        <div id="so-ball" class="so-ball {{ballCls}}" style="transform: {{ballT}}" aria-hidden="true"></div>
         <div class="so-prompt sa-prompt {{okCls}}">
           <div class="sa-ask" style="font-size: 17px">{{askLabel}}</div>
           <div aria-live="polite" style="font-family: 'Jua', sans-serif; font-size: {{wordFs}}px; line-height: 1.05; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis"><span class="sa-bigword">{{word}}</span></div>
@@ -800,7 +836,7 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
         <div style="display: flex; align-items: center; gap: 16px">
           <div style="width: 178px; flex-shrink: 0; line-height: 1.15">
             <div style="font-family: 'Jua', sans-serif; font-size: 21px">던지기</div>
-            <div style="font-size: 13px; font-weight: 800; color: #4A4C80">Schüsse pro Team</div>
+            <div style="font-size: 13px; font-weight: 800; color: #4A4C80">Würfe pro Team</div>
           </div>
           <div style="flex: 1; display: flex; gap: 10px">
             <sc-for list="{{opt1}}" as="o" hint-placeholder-count="3">
@@ -942,7 +978,7 @@ class Component extends DCLogic {
     const keeper = k < 0 ? 1 : right ? others[Math.floor(Math.random() * others.length)] : k;
     const shots = [s.shots[0].slice(), s.shots[1].slice()]; shots[s.t].push(right);
     const wrong = { ...s.wrong }; if (!right) wrong[w.ko] = { ko: w.ko, de: w.de, n: ((wrong[w.ko] || {}).n || 0) + 1 };
-    this.sfx(right ? 'match' : 'miss');
+    this.sfx(right ? 'select' : 'miss'); if (right) { clearTimeout(this._popT); this._popT = setTimeout(() => this.popSound(), 400); }
     const ans = w.ko + ' = ' + w.de;
     this.setState({ chosen: k, res: right ? 'goal' : k < 0 ? 'late' : 'save', keeper, shots, wrong,
       banner: right ? { cls: 'goal', text: '펑! 🎈', sub: 'Getroffen!' } : { cls: 'save', text: k < 0 ? '⏰ 시간 끝!' : '앗, 빗나갔어요!', sub: k < 0 ? 'Zeit um – kein Treffer' : 'Falscher Ballon!' },
@@ -996,8 +1032,8 @@ class Component extends DCLogic {
     };
     const ga = s.shots[0].filter(Boolean).length, gb = s.shots[1].filter(Boolean).length;
     const opts = q ? q.opts.map((o, k) => {
-      let cls = ['p-pink', 'p-blue', 'p-butter'][k];
-      if (s.chosen !== null) { if (k === q.answer) cls = s.res === 'goal' ? 'p-mint bl-pop' : 'p-mint'; else if (k === s.chosen) cls = 'p-coral wobble'; else cls = 'p-white dim'; }
+      let cls = 'bl-c' + k;
+      if (s.chosen !== null) { if (k === q.answer) cls += s.res === 'goal' ? ' bl-pop' : ' bl-ans'; else if (k === s.chosen) cls += ' bl-miss'; else cls += ' bl-dim'; }
       const main = kd ? o.de : o.ko;
       return { mark: String(k + 1), main, lang: kd ? 'de' : 'ko', x: this.X[k], fs: main.length <= 8 ? 28 : main.length <= 13 ? 23 : main.length <= 20 ? 19 : main.length <= 30 ? 16 : 14, cls, pick: () => this.choose(k) };
     }) : [0, 1, 2].map(k => ({ mark: String(k + 1), main: '', lang: 'ko', x: this.X[k], fs: 24, cls: 'p-white dim', pick: () => {} }));
@@ -1018,7 +1054,7 @@ class Component extends DCLogic {
       redName: this.teamName(0), blueName: this.teamName(1),
       redOn: s.started && !s.finished && s.t === 0 ? 'on' : '', blueOn: s.started && !s.finished && s.t === 1 ? 'on' : '',
       redDots: dots(0), blueDots: dots(1), scoreA: ga, scoreB: gb,
-      opts, keeperT, ballT, boomOn: s.res === 'goal' && q && s.chosen === q.answer, boomX: q && s.chosen !== null && s.chosen >= 0 ? this.X[s.chosen] : 0,
+      opts, keeperT, ballT, pitchCls: s.res === 'goal' ? 'shake' : '', ballCls: s.res === 'goal' ? 'hit' : '',
       askLabel: q ? (kd ? '뜻은? · Bedeutung?' : '한국어로? · Auf Koreanisch?') : '준비! · Bereit?',
       word, wordFs: word.length <= 6 ? 48 : word.length <= 12 ? 40 : word.length <= 20 ? 30 : word.length <= 30 ? 24 : 20,
       qid: s.qid, qSecs: s.secs, barPlay: s.chosen === null && q && !s.banner ? 'running' : 'paused',
@@ -1050,6 +1086,23 @@ class Component extends DCLogic {
     };
   }
   loadHub() { try { return JSON.parse(localStorage.getItem('hangul_hub_v1') || 'null') || {}; } catch (e) { return {}; } }
+  popSound() {
+    const h = this.loadHub(); if (h.sound === false) return;
+    const vol = (typeof h.volume === 'number' ? h.volume : 70) / 100; if (vol <= 0) return;
+    try {
+      if (!this._ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; this._ac = new AC(); }
+      const c = this._ac; if (c.state === 'suspended') c.resume();
+      const t = c.currentTime + 0.005, n = Math.floor(c.sampleRate * 0.18), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 5);
+      const src = c.createBufferSource(); src.buffer = buf;
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 0.6;
+      const g = c.createGain(); g.gain.setValueAtTime(0.9 * vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+      const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+      og.gain.setValueAtTime(0.5 * vol, t); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.14); o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + 0.16);
+      setTimeout(() => this.sfx('match'), 160);
+    } catch (e) {}
+  }
   sfx(name) {
     const h = this.loadHub();
     if (h.sound === false) return;
