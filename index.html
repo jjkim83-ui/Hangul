@@ -393,6 +393,9 @@ span[style*="color: #F1CD62"]{color:var(--red) !important;-webkit-text-stroke:5p
 .sa-play{background:var(--t) !important;box-shadow:0 4px 0 rgba(22,19,31,.28) !important}
 .sa-play path{stroke:transparent}
 .sa-games[style*="repeat(3"]:not(.one) .sa-gname{font-size:27px}
+.sa-card[style*="#4B2FB0"]{--t:#22135E;background:#C9B8FF}
+.sa-card[style*="#A8326E"]{--t:#5A0F33;background:#FFB3D1}
+.sa-card[style*="#A87A00"]{--t:#4A3500;background:#FFE07A}
 /*/CARDS*/
 
 /*SIGN*/
@@ -774,9 +777,9 @@ button[aria-label^="순서 섞기"]{width:108px !important;padding:8px 12px !imp
   </sc-if>
   <div class="sa-games {{gamesCls}}" style="grid-template-columns: repeat({{gridCols}}, minmax(0, 1fr))">
     <sc-if value="{{notClass}}" hint-placeholder-val="{{ true }}">
-    <a href="special11.html" onClick="{{tileGo}}" class="tile sa-card sa-big7" style="--d: #1F5FA8; grid-row: span 2">
-      <div class="sa-art" style="background: #8FD3FF"><div class="sa-art-in" style="height: 310px"><span class="sa-t" style="left: 14px; top: 20px; width: 96px; height: 96px; background: #FFFFFF; transform: rotate(-8deg); font-size: 56px;">✈️</span><span class="sa-t" style="left: 126px; top: 30px; width: 96px; height: 96px; background: var(--sun); transform: rotate(6deg); font-size: 56px;">🍊</span><span class="sa-t" style="left: 14px; top: 140px; width: 212px; height: 70px; background: #FFFFFF; transform: rotate(-3deg); font-size: 30px;">바젤 → 제주</span><span class="sa-t" style="left: 50px; top: 236px; width: 140px; height: 64px; background: var(--lime); transform: rotate(3deg); font-size: 30px;">11과 ⭐</span></div></div>
-      <div class="sa-foot"><div style="min-width: 0"><div class="sa-gname">11과 특별</div><div class="sa-gsub">Spezial · Jeju</div></div><span class="sa-play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#FFFFFF" stroke="#1C1838" stroke-width="2.4" stroke-linejoin="round"/></svg></span></div>
+    <a href="special12.html" onClick="{{tileGo}}" class="tile sa-card sa-big7" style="--d: #4B2FB0; grid-row: span 2">
+      <div class="sa-art" style="background: #C9B8FF"><div class="sa-art-in" style="height: 310px"><span class="sa-t" style="left: 14px; top: 20px; width: 96px; height: 96px; background: #2B1F6E; transform: rotate(-8deg); font-size: 56px;">🎆</span><span class="sa-t" style="left: 126px; top: 30px; width: 96px; height: 96px; background: var(--sun); transform: rotate(6deg); font-size: 56px;">🎈</span><span class="sa-t" style="left: 14px; top: 140px; width: 212px; height: 70px; background: #FFFFFF; transform: rotate(-3deg); font-size: 30px;">🍢 👀 🎁</span><span class="sa-t" style="left: 50px; top: 236px; width: 140px; height: 64px; background: var(--lime); transform: rotate(3deg); font-size: 30px;">12과 ⭐</span></div></div>
+      <div class="sa-foot"><div style="min-width: 0"><div class="sa-gname">12과 특별</div><div class="sa-gsub">Spezial · Feste</div></div><span class="sa-play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#FFFFFF" stroke="#1C1838" stroke-width="2.4" stroke-linejoin="round"/></svg></span></div>
     </a>
     </sc-if>
     <sc-if value="{{allGames}}" hint-placeholder-val="{{ true }}">
